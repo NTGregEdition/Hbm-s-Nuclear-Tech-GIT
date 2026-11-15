@@ -33,7 +33,6 @@ import net.minecraftforge.oredict.OreDictionary;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 
-/** Every crafting tool is one item, the material is its item damage. Recipes are taken from GTNH */
 public class ToolItems {
 
 	private static final List<Item> TOOLS = new ArrayList<Item>();

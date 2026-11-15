@@ -261,24 +261,24 @@ public class TileEntityMachineDiesel extends TileEntityMachinePolluting implemen
 
 		if(!this.isOn) return;
 		if(this.worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord)) return;
-		if(!hasAcceptableFuel()) return;
-		if(tank.getFill() <= 0) return;
-		if(!breatheAir(1)) return;
+		long he = getHEFromFuel();
+		if(he <= 0) return;
 
-		this.wasOn = true;
-		tank.setFill(tank.getFill() - 1);
-
-		if(tank.getFill() < 0) tank.setFill(0);
-
-		if(worldObj.getTotalWorldTime() % 5 == 0) {
-			super.pollute(tank.getTankType(), FluidReleaseType.BURN, 5F);
+		if(worldObj.getTotalWorldTime() % 10 == 0) {
+			int burn = (int) Math.min(tank.getFill(), Math.max(0L, powerCap - power) / he);
+			if(burn > 0 && breatheAir(burn)) {
+				tank.setFill(tank.getFill() - burn);
+				power += burn * he;
+				super.pollute(tank.getTankType(), FluidReleaseType.BURN, burn);
+			}
 		}
 
-		if(power + getHEFromFuel() <= powerCap) {
-			power += getHEFromFuel();
-		} else {
-			power = powerCap;
-		}
+		this.wasOn = power >= Math.max(1L, getProviderVoltage());
+	}
+
+	@Override
+	public long getProviderAmperage() {
+		return isOn ? IEnergyProviderMK2.super.getProviderAmperage() : 0L;
 	}
 
 	@Override
@@ -306,9 +306,10 @@ public class TileEntityMachineDiesel extends TileEntityMachinePolluting implemen
 	@Override
 	public void provideExtraInfo(NBTTagCompound data) {
 		long he = getHEFromFuel(tank.getTankType());
-		boolean active = tank.getFill() > 0 && he > 0;
+		boolean active = isOn && tank.getFill() > 0 && he > 0;
+		long output = getProviderVoltage() * getProviderAmperage();
 		data.setBoolean(CompatEnergyControl.B_ACTIVE, active);
-		data.setDouble(CompatEnergyControl.D_CONSUMPTION_MB, active ? 1D : 0D);
-		data.setDouble(CompatEnergyControl.D_OUTPUT_HE, he);
+		data.setDouble(CompatEnergyControl.D_CONSUMPTION_MB, active ? (double) output / he : 0D);
+		data.setDouble(CompatEnergyControl.D_OUTPUT_HE, active ? output : 0D);
 	}
 }

@@ -207,6 +207,8 @@ public class TileEntityMachineTurbofan extends TileEntityMachinePolluting implem
 				}
 
 				amountToBurn = Math.min(amount, this.tank.getFill());
+				long hePerUnit = (long) (burnValue * (1 + Math.min(this.afterburner / 3D, 4)));
+				if(hePerUnit > 0) amountToBurn = (int) Math.min(amountToBurn, Math.max(0L, maxPower - power) / hePerUnit);
 				if(amountToBurn > 0 && !breatheAir(amountToBurn)) amountToBurn = 0;
 
 				if(amountToBurn > 0) {

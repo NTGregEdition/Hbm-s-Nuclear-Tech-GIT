@@ -553,6 +553,8 @@ public class MainRegistry {
 
 		// Load compatibility for OC.
 		CompatHandler.init();
+
+		if(Loader.isModLoaded("Waila")) com.hbm.handler.waila.WailaCompat.init();
 	}
 
 	@EventHandler

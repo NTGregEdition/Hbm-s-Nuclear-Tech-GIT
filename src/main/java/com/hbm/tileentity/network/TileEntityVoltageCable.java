@@ -3,15 +3,18 @@ package com.hbm.tileentity.network;
 import java.util.ArrayList;
 import java.util.List;
 
+import api.hbm.energymk2.AveragePerTickCounter;
 import api.hbm.energymk2.CableProperties;
 import api.hbm.energymk2.IVoltageCableMK2;
 import api.hbm.energymk2.Nodespace;
 import api.hbm.energymk2.Nodespace.PowerNode;
 import com.hbm.blocks.network.BlockVoltageCable;
+import com.hbm.blocks.network.BlockVoltageCableBox;
 import com.hbm.lib.Library;
 import com.hbm.util.fauxpointtwelve.BlockPos;
 import com.hbm.util.fauxpointtwelve.DirPos;
 
+import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.init.Blocks;
 import net.minecraft.network.NetworkManager;
@@ -35,13 +38,25 @@ public class TileEntityVoltageCable extends TileEntityCableBaseNT implements IVo
 	private byte forcedOpenSides;
 	private byte pendingAirCutResets;
 
+	private final AveragePerTickCounter avgAmperage = new AveragePerTickCounter(20);
+	private final AveragePerTickCounter avgEnergy = new AveragePerTickCounter(20);
+
 	@Override
 	public CableProperties getCableProperties() {
-		if(this.getBlockType() instanceof BlockVoltageCable) {
-			return ((BlockVoltageCable) this.getBlockType()).getProperties();
+		Block block = this.getBlockType();
+		if(block instanceof BlockVoltageCable) {
+			return ((BlockVoltageCable) block).getProperties();
+		}
+		if(block instanceof BlockVoltageCableBox) {
+			return ((BlockVoltageCableBox) block).getProperties(this.getBlockMetadata());
 		}
 		return FALLBACK_PROPERTIES;
 	}
+
+	public long getLastAmperage() { return avgAmperage.getLast(); }
+	public long getLastEnergy() { return avgEnergy.getLast(); }
+	public double getAvgAmperage() { return avgAmperage.getAverage(); }
+	public double getAvgEnergy() { return avgEnergy.getAverage(); }
 
 	@Override
 	public boolean canConnect(ForgeDirection direction) {
@@ -241,6 +256,8 @@ public class TileEntityVoltageCable extends TileEntityCableBaseNT implements IVo
 	@Override
 	public void recordAmperageFlow(long voltage, long amperage, long pathMaxAmperage, int delayTicks, TileEntity source) {
 		if(amperage <= 0L || burnQueued || worldObj == null || worldObj.isRemote) return;
+		avgAmperage.addValue(amperage);
+		avgEnergy.addValue(voltage > 0L && amperage > Long.MAX_VALUE / voltage ? Long.MAX_VALUE : voltage * amperage);
 		long currentTick = worldObj.getTotalWorldTime();
 		long elapsedTicks = lastPowerTick == Long.MIN_VALUE ? 1L : Math.max(0L, currentTick - lastPowerTick);
 		if(elapsedTicks > 100L) {

@@ -871,6 +871,19 @@ public class ModBlocks {
 	public static Block cable_voltage_uiv;
 	public static Block cable_voltage_umv;
 	public static Block cable_voltage_uxv;
+	public static Block cable_box_lv;
+	public static Block cable_box_mv;
+	public static Block cable_box_hv;
+	public static Block cable_box_ev;
+	public static Block cable_box_iv;
+	public static Block cable_box_luv;
+	public static Block cable_box_zpm;
+	public static Block cable_box_uv;
+	public static Block cable_box_uhv;
+	public static Block cable_box_uev;
+	public static Block cable_box_uiv;
+	public static Block cable_box_umv;
+	public static Block cable_box_uxv;
 	public static Block transformer_lv_mv;
 	public static Block transformer_mv_hv;
 	public static Block transformer_hv_ev;
@@ -2281,6 +2294,19 @@ public class ModBlocks {
 		cable_voltage_uiv = createVoltageCable("uiv", VoltageTier.UIV, 1024L);
 		cable_voltage_umv = createVoltageCable("umv", VoltageTier.UMV, 2048L);
 		cable_voltage_uxv = createVoltageCable("uxv", VoltageTier.UXV, 4096L);
+		cable_box_lv = createVoltageCableBox("lv", VoltageTier.LV, 1L);
+		cable_box_mv = createVoltageCableBox("mv", VoltageTier.MV, 2L);
+		cable_box_hv = createVoltageCableBox("hv", VoltageTier.HV, 4L);
+		cable_box_ev = createVoltageCableBox("ev", VoltageTier.EV, 8L);
+		cable_box_iv = createVoltageCableBox("iv", VoltageTier.IV, 16L);
+		cable_box_luv = createVoltageCableBox("luv", VoltageTier.LUV, 32L);
+		cable_box_zpm = createVoltageCableBox("zpm", VoltageTier.ZPM, 64L);
+		cable_box_uv = createVoltageCableBox("uv", VoltageTier.UV, 128L);
+		cable_box_uhv = createVoltageCableBox("uhv", VoltageTier.UHV, 256L);
+		cable_box_uev = createVoltageCableBox("uev", VoltageTier.UEV, 512L);
+		cable_box_uiv = createVoltageCableBox("uiv", VoltageTier.UIV, 1024L);
+		cable_box_umv = createVoltageCableBox("umv", VoltageTier.UMV, 2048L);
+		cable_box_uxv = createVoltageCableBox("uxv", VoltageTier.UXV, 4096L);
 		transformer_lv_mv = createVoltageTransformer("lv_mv", VoltageTier.LV, VoltageTier.MV);
 		transformer_mv_hv = createVoltageTransformer("mv_hv", VoltageTier.MV, VoltageTier.HV);
 		transformer_hv_ev = createVoltageTransformer("hv_ev", VoltageTier.HV, VoltageTier.EV);
@@ -3816,6 +3842,19 @@ public class ModBlocks {
 		register(cable_voltage_uiv);
 		register(cable_voltage_umv);
 		register(cable_voltage_uxv);
+		register(cable_box_lv);
+		register(cable_box_mv);
+		register(cable_box_hv);
+		register(cable_box_ev);
+		register(cable_box_iv);
+		register(cable_box_luv);
+		register(cable_box_zpm);
+		register(cable_box_uv);
+		register(cable_box_uhv);
+		register(cable_box_uev);
+		register(cable_box_uiv);
+		register(cable_box_umv);
+		register(cable_box_uxv);
 		register(transformer_lv_mv);
 		register(transformer_mv_hv);
 		register(transformer_hv_ev);
@@ -4287,6 +4326,12 @@ public class ModBlocks {
 		return new BlockVoltageCable(Material.iron, new CableProperties(tier, voltage, 4L, lossPerBlock))
 				.setBlockName("cable_" + tier).setHardness(5.0F).setResistance(10.0F)
 				.setCreativeTab(MainRegistry.machineTab).setBlockTextureName(RefStrings.MODID + ":cable_" + tier);
+	}
+
+	private static Block createVoltageCableBox(String tier, long voltage, long lossPerBlock) {
+		return new BlockVoltageCableBox(Material.iron, tier, voltage, 1L, lossPerBlock)
+				.setBlockName("cable_box_" + tier).setHardness(5.0F).setResistance(10.0F)
+				.setCreativeTab(MainRegistry.machineTab).setBlockTextureName(RefStrings.MODID + ":fluid_duct_box");
 	}
 
 	private static Block createFluidPipe(String id, int baseThroughput, int heatResistance, boolean gasProof, boolean allSizes) {

@@ -11,7 +11,9 @@ public interface IEnergyProviderMK2 extends IEnergyHandlerMK2 {
 	/** Maximum whole-voltage packets this provider can emit per tick. */
 	public default long getProviderAmperage() {
 		long voltage = getProviderVoltage();
-		return voltage > 0L ? Math.max(0L, getProviderSpeed()) / voltage : 0L;
+		if(voltage <= 0L) return 0L;
+		if(!(this instanceof IEnergyReceiverMK2)) return getProviderSpeed() > 0L ? 1L : 0L;
+		return Math.max(0L, getProviderSpeed()) / voltage;
 	}
 
 	/** Uses up available power, default implementation has no sanity checking, make sure that the requested power is lequal to the current power */
