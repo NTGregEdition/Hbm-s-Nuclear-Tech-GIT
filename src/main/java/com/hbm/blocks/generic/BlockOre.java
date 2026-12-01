@@ -40,6 +40,9 @@ public class BlockOre extends Block implements IBlockMultiPass, IBlockMulti, ITo
 	// Any ore can be placed on any planet, with a planet enum to set the stone type
 	protected IIcon[] stoneIcons;
 
+	/** Metas after the planets: granite, diorite, andesite, limestone, marble. Order matches NTGECore's HostRocks. */
+	private static final String[] EXTRA_HOST_TEXTURES = { "hbm:gtore/host_granite", "hbm:gtore/host_diorite", "hbm:gtore/host_andesite", "hbm:gtore/host_limestone", "hbm:gtore/host_marble" };
+
 	// I'd rather a system that both spawns _and_ marks spawnable, to ensure we don't get any desync
 	// but that aint trivial for the moment
 	public Set<SolarSystem.Body> spawnsOn = new HashSet<>();
@@ -184,12 +187,16 @@ public class BlockOre extends Block implements IBlockMultiPass, IBlockMulti, ITo
 		// blockIcon is the ore texture
 		super.registerBlockIcons(reg);
 
-		stoneIcons = new IIcon[SolarSystem.Body.values().length];
+		stoneIcons = new IIcon[getSubCount()];
 		stoneIcons[0] = reg.registerIcon("stone");
 
 		for(int i = 1; i < SolarSystem.Body.values().length; i++) {
 			SolarSystem.Body body = SolarSystem.Body.values()[i];
 			stoneIcons[i] = reg.registerIcon(body.getStoneTexture().toString().replaceAll("textures/blocks/", "").replaceAll("\\.png", ""));
+		}
+
+		for(int i = 0; i < EXTRA_HOST_TEXTURES.length; i++) {
+			stoneIcons[SolarSystem.Body.values().length + i] = reg.registerIcon(EXTRA_HOST_TEXTURES[i]);
 		}
 	}
 
@@ -283,7 +290,7 @@ public class BlockOre extends Block implements IBlockMultiPass, IBlockMulti, ITo
 
 	@Override
 	public int getSubCount() {
-		return SolarSystem.Body.values().length;
+		return SolarSystem.Body.values().length + EXTRA_HOST_TEXTURES.length;
 	}
 
 }

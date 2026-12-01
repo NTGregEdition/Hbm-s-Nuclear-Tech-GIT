@@ -1,5 +1,6 @@
 package com.hbm.inventory.recipes;
 
+import com.hbm.items.gt.GtMaterials;
 import static com.hbm.inventory.OreDictManager.*;
 
 import com.hbm.blocks.ModBlocks;
@@ -29,6 +30,7 @@ public class RockMillRecipes extends GenericRecipes<GenericRecipe> {
 
 	@Override
 	public void registerDefaults() {
+		GtMaterials.registerRockMill(this);
 		
 		int consumption = 25;
 		int duraShort = 100;

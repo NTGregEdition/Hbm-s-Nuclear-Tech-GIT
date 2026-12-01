@@ -1,5 +1,6 @@
 package com.hbm.inventory.recipes;
 
+import com.hbm.items.gt.GtMaterials;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -135,6 +136,7 @@ public class ShredderRecipes extends SerializableRecipe {
 
 	@Override
 	public void registerDefaults() {
+		GtMaterials.registerShredder();
 
 		/* Primary recipes */
 		ShredderRecipes.setRecipe(Items.wheat, new ItemStack(ModItems.flour));

@@ -1,5 +1,6 @@
 package com.hbm.inventory.recipes;
 
+import com.hbm.items.gt.GtMaterials;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -54,6 +55,7 @@ public class CrystallizerRecipes extends SerializableRecipe {
 
 	@Override
 	public void registerDefaults() {
+		GtMaterials.registerAcidizer();
 
 		final int baseTime = 600;
 		final int utilityTime = 100;

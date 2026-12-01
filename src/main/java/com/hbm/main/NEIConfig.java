@@ -37,6 +37,7 @@ public class NEIConfig implements IConfigureNEI {
 
 	@Override
 	public void loadConfig() {
+		for(net.minecraft.block.Block ore : com.hbm.blocks.generic.GtOres.replacedNtmOres()) API.hideItem(new ItemStack(ore, 1, OreDictionary.WILDCARD_VALUE));
 		for (TemplateRecipeHandler handler: NEIRegistry.listAllHandlers()) {
 			registerHandler(handler);
 		}

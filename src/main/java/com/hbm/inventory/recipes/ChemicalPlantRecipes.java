@@ -1,5 +1,6 @@
 package com.hbm.inventory.recipes;
 
+import com.hbm.items.gt.GtMaterials;
 import static com.hbm.inventory.OreDictManager.*;
 
 import java.util.ArrayList;
@@ -40,6 +41,7 @@ public class ChemicalPlantRecipes extends GenericRecipes<GenericRecipe> {
 
 	@Override
 	public void registerDefaults() {
+		GtMaterials.registerChemicalPlant(this);
 
 		/// REGULAR FLUIDS ///
 		this.register(new GenericRecipe("chem.hydrogen").setupNamed(20, 400).setIcon(ModItems.gas_full, Fluids.HYDROGEN.getID())

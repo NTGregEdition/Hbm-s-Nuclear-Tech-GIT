@@ -1,5 +1,6 @@
 package com.hbm.inventory.recipes;
 
+import com.hbm.items.gt.GtMaterials;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -45,6 +46,7 @@ public class CentrifugeRecipes extends SerializableRecipe {
 
 	@Override
 	public void registerDefaults() {
+		GtMaterials.registerCentrifuge();
 
 		boolean lbs = GeneralConfig.enableLBSM && GeneralConfig.enableLBSMSimpleCentrifuge;
 
